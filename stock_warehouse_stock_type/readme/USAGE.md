@@ -2,7 +2,7 @@ This is a technical module. On `stock.warehouse`:
 
 - `_get_stock_types()`: the stock types, each with the warehouse field
   holding its location and the error to raise when it is not set;
-- `_get_stock_type_location(stock_type, required=False)`: the location of a
+- `_get_location_by_stock_type(stock_type, required=False)`: the location of a
   stock type;
 - `_get_location_stock_type(location)`: the stock type of a location.
 

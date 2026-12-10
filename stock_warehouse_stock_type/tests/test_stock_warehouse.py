@@ -23,29 +23,29 @@ class TestStockWarehouse(TransactionCase):
     def test_stock_type_location(self):
         """The free and quality types are the stock and quality locations."""
         self.assertEqual(
-            self.warehouse._get_stock_type_location("free"),
+            self.warehouse._get_location_by_stock_type("free"),
             self.warehouse.lot_stock_id,
         )
         self.assertEqual(
-            self.warehouse._get_stock_type_location("quality"),
+            self.warehouse._get_location_by_stock_type("quality"),
             self.warehouse.wh_qc_stock_loc_id,
         )
 
     def test_unknown_stock_type(self):
         """An unknown stock type is refused."""
         with self.assertRaisesRegex(UserError, "^Unrecognized stock type: mystery$"):
-            self.warehouse._get_stock_type_location("mystery")
+            self.warehouse._get_location_by_stock_type("mystery")
 
     def test_required_stock_type_location(self):
         """A required stock type without location is refused, else it is empty."""
         self.warehouse.wh_qc_stock_loc_id = False
-        self.assertFalse(self.warehouse._get_stock_type_location("quality"))
+        self.assertFalse(self.warehouse._get_location_by_stock_type("quality"))
         with self.assertRaisesRegex(
             UserError,
             "^No Quality Control Location is set on warehouse "
             "Test Stock Type Warehouse$",
         ):
-            self.warehouse._get_stock_type_location("quality", required=True)
+            self.warehouse._get_location_by_stock_type("quality", required=True)
 
     def test_location_stock_type(self):
         """A location gives its stock type, none for another location."""

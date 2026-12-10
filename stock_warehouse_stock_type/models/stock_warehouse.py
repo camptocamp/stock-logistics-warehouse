@@ -39,7 +39,7 @@ class StockWarehouse(models.Model):
             },
         }
 
-    def _get_stock_type_location(self, stock_type, required=False):
+    def _get_location_by_stock_type(self, stock_type, required=False):
         """Return the location of ``stock_type`` in the warehouse.
 
         :param stock_type: a key of ``_get_stock_types()``
