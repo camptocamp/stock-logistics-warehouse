@@ -4,7 +4,7 @@
 {
     "name": "Stock Warehouse Stock Type",
     "summary": "Map stock types (free, quality...) to the warehouse locations",
-    "version": "19.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "Warehouse",
     "author": "Camptocamp, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/stock-logistics-warehouse",
